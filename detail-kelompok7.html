@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Anggota Kelompok 7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <style>
+        /* ============================================= */
+        /* CSS YANG ANDA BERIKAN SEBELUMNYA */
+        /* ============================================= */
+        :root {
+            /* Color Palette */
+            --primary-color: #5760df;
+            --primary-light: #4895ef;
+            --primary-dark: #0ca33e;
+            --secondary-color: #f72585;
+            --accent-color: #4cc9f0;
+            --success-color: #4ade80;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-color: #2f7ecc;
+            --dark-color: #304058;
+            --gray-light: #e2e8f0;
+            --gray-medium: #94a3b8;
+            --gray-dark: #64748b;
+
+            /* Typography */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-xxl: 3rem;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.45s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--dark-color);
+            background-color: #f0f0f000;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ============================================= */
+        /* ============ LAYOUT STRUCTURE ============= */
+        /* ============================================= */
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .app-sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #327c7a; /* warna hijau toska */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-sidebar .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .app-sidebar .logo img {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .app-sidebar .logo h1 {
+            color: #f1c40f; /* kuning */
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .app-sidebar .welcome-text {
+            font-size: 19px;
+            color: rgba(226, 226, 219, 0.801);
+            text-align: center;
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+
+        .app-sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            text-align:center;
+        }
+
+        .app-sidebar nav ul li {
+            margin: 10px 0;
+        }
+
+        .app-sidebar nav ul li a {
+            color: white;
+            font-size: 15px;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .app-sidebar nav ul li:hover a {
+            background-color: rgba(20, 54, 105, 0.2);
+            font-weight: 600;
+        }
+        
+        .app-sidebar nav ul li.active a {
+            background-color: rgba(20, 54, 105, 0.2);
+            font-weight: 600;
+        }
+
+        .right-section {
+            margin-left: 250px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .app-header {
+            height: 60px;
+            flex-shrink: 0;
+            background-color: rgb(255, 255, 255);
+            color: black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #ccc;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        /* Tambahan styling untuk header */
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-left h1 {
+            color: var(--dark-color);
+            font-size: 20px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid var(--primary-light);
+  transition: var(--transition-normal);
+}
+
+.profile-img:hover {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid var(--gray-light);
+}
+
+.dropdown-content a {
+  color: var(--dark-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: block;
+  transition: var(--transition-fast);
+}
+
+.dropdown-content a:hover {
+  background-color: var(--primary-light);
+  color: white;
+}
+
+.profile-dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.2s ease-out;
+}
+      .right-section {
+  margin-left: 250px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  height: 60px;
+  flex-shrink: 0;
+  background-color: rgb(255, 255, 255);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #ccc;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}   
+        .app-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #fffcfc;
+        }
+
+        /* KHUSUS DETAIL ANGGOTA */
+        .card {
+            background-color: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 30px;
+        }
+        .card-body {
+            padding: 0;
+        }
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        .photo-container {
+            flex: 0 0 250px;
+            text-align: center;
+        }
+        .profile-photo {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--primary-color);
+        }
+        .details-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--gray-light);
+            padding-bottom: 8px;
+        }
+        .info-label {
+            font-weight: 500;
+            color: var(--gray-medium);
+            flex-basis: 150px;
+        }
+        .info-value {
+            flex-grow: 1;
+            padding-left: 20px;
+            color: var(--dark-color);
+        }
+        .info-value.status {
+            font-weight: 600;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background-color var(--transition-normal);
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .btn-secondary {
+            background-color: var(--gray-medium);
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background-color: var(--gray-dark);
+        }
+        .form-actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        @media (max-width: 768px) {
+            .detail-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-bottom: 15px;
+            }
+            .info-label {
+                padding-bottom: 5px;
+                font-size: 14px;
+            }
+            .info-value {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="app-sidebar">
+            <div class="logo">
+                <img src="logo.png" alt="Logo Perpustakaan">
+                <h1>Perpustakaan</h1>
+            </div>
+            <div class="welcome-text">
+                Welcome,<br><strong>Admin</strong>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="data-buku.html"><i class="fas fa-book"></i> Data Buku</a></li>
+                    <li><a href="data-anggota.html"><i class="fas fa-users"></i> Data Anggota</a></li>
+                    <li><a href="data-peminjam.html"><i class="fas fa-clipboard-list"></i> Data Peminjam</a></li>
+                    <li><a href="data-admin.html"><i class="fas fa-user-shield"></i> Data Admin</a></li>
+                    <li><a href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    <li class="active"><a href="kelompok7.html"><i class="fas fa-users"></i> Kelompok 7</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="right-section">
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+                    <h1>kelompok7</h1>
+                </div>
+                <div class="header-right">
+                    <span id="currentAdmin">Admin</span>
+                    <div class="profile-dropdown">
+                        <img id="currentProfileImg" src="default-user.jpg" alt="Profile" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="app-main">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="detail-container">
+                            <div class="photo-container">
+                                <img id="anggotaPhoto" src="" alt="Foto Anggota" class="profile-photo">
+                            </div>
+                            <div class="details-container">
+                                <div class="info-row">
+                                    <span class="info-label">Nama Lengkap</span>
+                                    <span class="info-value" id="anggotaName"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Status</span>
+                                    <span class="info-value" id="anggotaStatus"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">NIM/NIP</span>
+                                    <span class="info-value" id="anggotaNIM"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value" id="anggotaEmail"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Kelas</span>
+                                    <span class="info-value" id="anggotaKelas"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Hobi</span>
+                                    <span class="info-value" id="anggotaHobi"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">No. Telepon</span>
+                                    <span class="info-value" id="anggotaTelp"></span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Alamat</span>
+                                    <span class="info-value" id="anggotaAlamat"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="window.location.href='kelompok7.html'">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedMember = JSON.parse(localStorage.getItem('selectedMember'));
+
+            if (selectedMember) {
+                document.getElementById('anggotaPhoto').src = selectedMember.foto;
+                document.getElementById('anggotaName').textContent = selectedMember.nama;
+                document.getElementById('anggotaStatus').textContent = selectedMember.status;
+                document.getElementById('anggotaNIM').textContent = selectedMember.nim;
+                document.getElementById('anggotaEmail').textContent = selectedMember.email;
+                document.getElementById('anggotaKelas').textContent = selectedMember.kelas;
+                document.getElementById('anggotaHobi').textContent = selectedMember.hobi;
+                document.getElementById('anggotaTelp').textContent = selectedMember.telp;
+                document.getElementById('anggotaAlamat').textContent = selectedMember.alamat;
+                document.getElementById('detailTitle').textContent = `Detail Anggota: ${selectedMember.nama}`;
+            } else {
+                // Jika tidak ada data di localStorage, kembali ke halaman daftar anggota
+                alert("Data anggota tidak ditemukan.");
+                window.location.href = 'kelompok7.html';
+            }
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>

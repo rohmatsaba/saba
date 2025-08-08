@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Buku - Perpustakaan Polinef</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="app-sidebar">
+             <div class="logo">
+               <img src="logo.png" alt="Logo Perpustakaan">
+               <h1>Perpustakaan</h1>
+             </div>
+        <div class="welcome-text">
+             Welcome,<br><strong>Admin</strong>
+        </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="data-buku.html"><i class="fas fa-book"></i> Data Buku</a></li>
+                    <li><a href="data-anggota.html"><i class="fas fa-users"></i> Data Anggota</a></li>
+                    <li><a href="data-peminjam.html"><i class="fas fa-clipboard-list"></i> Data Peminjam</a></li>
+                    <li><a href="data-admin.html"><i class="fas fa-user-shield"></i> Data Admin</a></li>
+                    <li><a href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    <li><a href="kelompok7.html"><i class="fas fa-users"></i> kelompok 7</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Right Section (Header + Main) -->
+        <div class="right-section">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <span id="currentAdmin">Admin</span>
+                    <div class="profile-dropdown">
+                        <img id="currentProfileImg" src="default-user.jpg" alt="Profile" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="detail-grid-layout">
+                <div class="col-30">
+                    <div class="image-preview">
+                        <img src="images/default-book.jpg" alt="Book Cover" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="col-70">
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Judul Buku</span>
+                            <span class="info-value">Pemrograman Web Modern</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Penulis</span>
+                            <span class="info-value">John Doe</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Penerbit</span>
+                            <span class="info-value">Penerbit Informatika</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Tahun Terbit</span>
+                            <span class="info-value">2023</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Kategori</span>
+                            <span class="info-value">Pemrograman</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">ISBN</span>
+                            <span class="info-value">978-623-123-456-7</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Jumlah Halaman</span>
+                            <span class="info-value">350</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Stok Tersedia</span>
+                            <span class="info-value">5</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Deskripsi</span>
+                            <span class="info-value">Buku ini membahas tentang pengembangan web modern menggunakan teknologi terkini seperti React, Node.js, dan MongoDB. Cocok untuk pemula dan profesional.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='data-buku.html'"><i class="fas fa-arrow-left"></i> Kembali</button>
+                        <button type="button" class="btn btn-primary" onclick="window.location.href='form-buku.html'"><i class="fas fa-edit"></i> Edit</button>
+                        <button type="button" class="btn btn-danger"><i class="fas fa-trash"></i> Hapus</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+    <script src="buku.js"></script>
+
+</body>
+
+</html>

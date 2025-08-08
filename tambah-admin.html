@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Admin - Perpustakaan Polinef</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <style>
+    #imagePreview {
+      width: 80px;
+      height: 80px;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    #imagePreview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <aside class="app-sidebar">
+    <div class="logo">
+      <img src="logo.png" alt="Logo Perpustakaan">
+      <h1>Perpustakaan</h1>
+    </div>
+    <div class="welcome-text">Welcome,<br><strong>Admin</strong></div>
+    <nav>
+      <ul>
+        <li class="active"><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="data-buku.html"><i class="fas fa-book"></i> Data Buku</a></li>
+        <li><a href="data-anggota.html"><i class="fas fa-users"></i> Data Anggota</a></li>
+        <li><a href="data-peminjam.html"><i class="fas fa-clipboard-list"></i> Data Peminjam</a></li>
+        <li><a href="data-admin.html"><i class="fas fa-user-shield"></i> Data Admin</a></li>
+        <li><a href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        <li><a href="kelompok7.html"><i class="fas fa-users"></i> kelompok 7</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="right-section">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="header-right">
+        <span id="currentAdmin">Admin</span>
+        <div class="profile-dropdown">
+          <img id="currentProfileImg" src="default-user.jpg" alt="Profile" class="profile-img">
+          <div class="dropdown-content">
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="formTitle">Form Admin</h2>
+          <a href="data-admin.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+        <div class="card-body">
+          <form id="adminForm">
+            <input type="hidden" id="adminId">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" class="form-control" required />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="confirmPassword">Konfirmasi Password</label>
+                <input type="password" id="confirmPassword" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="profileImage">Foto Profil</label>
+              <div class="file-upload-container">
+                <input type="file" id="profileImage" accept="image/*" class="file-upload-input" />
+                <label for="profileImage" class="file-upload-label">
+                  <div class="file-upload-preview" id="imagePreview">                    
+                    <img id="previewImage" src="images/default-user.jpg" alt="Preview" />
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+              <button type="button" id="cancelBtn" class="btn btn-secondary"><i class="fas fa-times"></i> Batal</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="auth.js"></script>
+<script>
+  const form = document.getElementById('adminForm');
+  const imageInput = document.getElementById('profileImage');
+  const previewImage = document.getElementById('previewImage');
+  const adminId = new URLSearchParams(window.location.search).get('id');
+  let admins = JSON.parse(localStorage.getItem('admins')) || [];
+
+  // Preview Foto
+  imageInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => previewImage.src = e.target.result;
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Load Data Admin Jika Edit
+  if (adminId) {
+    document.getElementById('formTitle').textContent = 'Form Edit Admin';
+    const admin = admins.find(a => a.id === adminId);
+    if (admin) {
+      document.getElementById('adminId').value = admin.id;
+      document.getElementById('name').value = admin.name;
+      document.getElementById('username').value = admin.username;
+      previewImage.src = admin.photo || 'images/default-user.jpg';
+    }
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    let photo = previewImage.src;
+
+    if (password && password !== confirmPassword) {
+      alert('Konfirmasi password tidak cocok!');
+      return;
+    }
+
+    if (!adminId && admins.find(a => a.username === username)) {
+      alert('Username sudah digunakan!');
+      return;
+    }
+
+    if (imageInput.files.length > 0) {
+      const reader = new FileReader();
+      photo = await new Promise(resolve => {
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(imageInput.files[0]);
+      });
+    }
+
+    const existing = admins.find(a => a.id === adminId);
+    const finalPassword = password || existing?.password || '';
+
+    const updatedAdmin = {
+      id: adminId || 'admin-' + Date.now(),
+      name,
+      username,
+      email: existing?.email || '',
+      password: finalPassword,
+      photo: photo.includes('default-user.jpg') ? 'images/default-user.jpg' : photo,
+      lastLogin: existing?.lastLogin || null
+    };
+
+    const index = admins.findIndex(a => a.id === updatedAdmin.id);
+    if (index !== -1) {
+      admins[index] = updatedAdmin;
+    } else {
+      admins.push(updatedAdmin);
+    }
+
+    localStorage.setItem('admins', JSON.stringify(admins));
+    alert('Data admin berhasil disimpan.');
+    location.href = 'data-admin.html';
+  });
+
+  document.getElementById('cancelBtn').addEventListener('click', () => {
+    location.href = 'data-admin.html';
+  });
+</script>
+</body>
+</html>

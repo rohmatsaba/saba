@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Admin - Perpustakaan Polinef</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #eee;
+            margin-bottom: 10px;
+        }
+        .photo-upload {
+            display: none;
+        }
+        .photo-upload-label {
+            cursor: pointer;
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .photo-upload-label:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+             <div class="logo">
+               <img src="logo.png" alt="Logo Perpustakaan">
+               <h1>Perpustakaan</h1>
+             </div>
+        <div class="welcome-text">
+             Welcome,<br><strong>Admin</strong>
+        </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="data-buku.html"><i class="fas fa-book"></i> Data Buku</a></li>
+                    <li><a href="data-anggota.html"><i class="fas fa-users"></i> Data Anggota</a></li>
+                    <li><a href="data-peminjam.html"><i class="fas fa-clipboard-list"></i> Data Peminjam</a></li>
+                    <li><a href="data-admin.html"><i class="fas fa-user-shield"></i> Data Admin</a></li>
+                    <li><a href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    <li><a href="kelompok7.html"><i class="fas fa-users"></i> kelompok 7</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Right Section (Header + Main) -->
+        <div class="right-section">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <span id="currentAdmin">Admin</span>
+                    <div class="profile-dropdown">
+                        <img id="currentProfileImg" src="default-user.jpg" alt="Profile" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="form-container">
+                <form id="adminForm">
+                    <div class="form-photo">
+                        <img src="images/default-user.jpg" alt="Photo Preview" class="photo-preview" id="photoPreview">
+                        <input type="file" id="photoUpload" class="photo-upload" accept="image/*">
+                        <label for="photoUpload" class="photo-upload-label">
+                            <i class="fas fa-upload"></i> Pilih Foto
+                        </label>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Konfirmasi Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='data-admin.html'">
+                            <i class="fas fa-times"></i> Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+    <script src="admin-management.js"></script>
+    <script>
+        // Handle photo upload
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('photoPreview').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('adminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const photo = document.getElementById('photoPreview').src;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Password dan konfirmasi password tidak sama!');
+                return;
+            }
+            
+            // Check if username already exists
+            const admins = JSON.parse(localStorage.getItem('admins')) || [];
+            if (admins.some(admin => admin.username === username)) {
+                alert('Username sudah digunakan!');
+                return;
+            }
+            
+            // Create new admin
+            const newAdmin = {
+                id: 'admin-' + Date.now(),
+                name,
+                username,
+                email,
+                password,
+                photo: photo.includes('default-user.jpg') ? 'images/default-user.jpg' : photo,
+                lastLogin: null
+            };
+            
+            admins.push(newAdmin);
+            localStorage.setItem('admins', JSON.stringify(admins));
+            
+            alert('Admin baru berhasil ditambahkan!');
+            window.location.href = 'data-admin.html';
+        });
+    </script>
+</body>
+</html>

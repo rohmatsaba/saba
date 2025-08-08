@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Anggota - Perpustakaan Polinef</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state h3 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #888;
+        }
+        
+        .member-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+             <div class="logo">
+               <img src="logo.png" alt="Logo Perpustakaan">
+               <h1>Perpustakaan</h1>
+             </div>
+        <div class="welcome-text">
+             Welcome,<br><strong>Admin</strong>
+        </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="data-buku.html"><i class="fas fa-book"></i> Data Buku</a></li>
+                    <li><a href="data-anggota.html"><i class="fas fa-users"></i> Data Anggota</a></li>
+                    <li><a href="data-peminjam.html"><i class="fas fa-clipboard-list"></i> Data Peminjam</a></li>
+                    <li><a href="data-admin.html"><i class="fas fa-user-shield"></i> Data Admin</a></li>
+                    <li><a href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    <li><a href="kelompok7.html"><i class="fas fa-users"></i> kelompok 7</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Right Section (Header + Main) -->
+        <div class="right-section">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="sidebar-toggle"><i class="fas fa-bars"></i></div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <span id="currentAdmin">Admin</span>
+                    <div class="profile-dropdown">
+                        <img id="currentProfileImg" src="default-user.jpg" alt="Profile" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Cari anggota...">
+                <div class="filter-container">
+                    <select id="roleFilter">
+                        <option value="">Semua Role</option>
+                        <option value="Mahasiswa">Mahasiswa</option>
+                        <option value="Dosen">Dosen</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                    <a href="form-anggota.html" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Anggota</a>
+                </div>
+            </div>
+
+            <div class="anggota-grid">
+                <!-- Member cards will be dynamically inserted here by JavaScript -->
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <h3>Memuat data anggota...</h3>
+                </div>
+            </div>
+        </main>
+        </div>
+    </div>
+
+    <!-- Notification container (hidden by default) -->
+    <div id="notificationContainer" style="display: none;"></div>
+
+    <script src="auth.js"></script>
+    <script src="anggota.js"></script>
+</body>
+</html>
